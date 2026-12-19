@@ -1,0 +1,21 @@
+﻿ELITE BARBEARIA — NOMES DAS IMAGENS
+
+Coloque as fotos nesta pasta e abra o index.html no navegador.
+Salve cada foto no formato JPEG com o nome abaixo, em minúsculas.
+Se a foto estiver em PNG ou WebP, exporte como JPEG antes de salvar.
+Uma foto horizontal de 800 × 600 pixels se ajusta ao espaço do catálogo.
+
+low-fade-redondo.jpg  —  Low Fade arredondado
+low-fade-v.jpg  —  Low Fade em V
+low-fade-risquinhos.jpg  —  Low Fade com risquinhos
+mid-fade.jpg  —  Mid Fade
+social-sem-degrade.jpg  —  Corte social sem degradê
+social-degrade-curto.jpg  —  Corte social com degradê curto
+moicano-cheio-redondo.jpg  —  Moicano arredondado
+moicano-cheio-v.jpg  —  Moicano em V
+moicano-limpo-v.jpg  —  Moicano limpo em V
+moicano-risquinhos.jpg  —  Moicano com risquinhos
+high-fade-com-volume.jpg  —  High Fade com volume
+high-fade-sem-volume.jpg  —  High Fade sem volume
+taper-fade.jpg  —  Taper Fade
+jingle-fade.jpg  —  Jingle Fade

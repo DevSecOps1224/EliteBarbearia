@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Elite Barbearia — Catálogo de cortes</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top" id="inicio">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Elite <span>BARBEARIA</span></a>
+    <a class="nav" href="#catalogo">Catálogo</a>
+    
+  </div>
+</header>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Elite Barbearia</p>
+      <h1 id="title">Catálogo <em>de cortes</em></h1>
+      <p class="intro">Compare os estilos e escolha o acabamento que você quer mostrar ao barbeiro.</p>
+      <a class="cta" href="#catalogo">Explorar cortes</a>
+    </div>
+    <div class="emblem" aria-hidden="true">
+      <svg viewBox="0 0 220 97" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 9Q23 4 30 8L182 57L174 75L12 25Z" fill="white"></path>
+        <path d="M23 17L167 63" stroke="#171717" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M179 65C151 77 118 86 79 88C69 89 66 98 86 96C138 94 174 84 206 74Q216 70 212 62Q208 55 199 58Z" fill="white"></path>
+        <circle cx="201" cy="65" r="3.5" fill="#171717"></circle>
+      </svg>
+      <strong>Elite</strong>
+      <span>BARBEARIA</span>
+    </div>
+  </div>
+</section>
+<main class="wrap" id="catalogo">
+  <div class="heading">
+    <div>
+      <h2>Escolha seu corte</h2>
+      <p>Explore os degradês, moicanos e cortes sociais.</p>
+    </div>
+    <label class="search" for="search">Buscar corte
+      <input id="search" type="search" placeholder="Ex.: Low Fade, moicano, social">
+    </label>
+  </div>
+  <div id="filters" class="filters" role="group" aria-label="Filtrar por estilo"></div>
+  <p id="result" class="result" role="status"></p>
+  <div id="grid" class="grid"></div>
+  <p class="empty" id="empty" hidden="">Nenhum corte encontrado. Tente outro nome ou selecione Todos.</p>
+</main>
+<footer><div class="wrap"><p>Elite Barbearia · Mais que um corte, uma experiência.</p></div></footer>
+<script>
+const cortes = [
+  ['Low Fade','Low Fade arredondado','Degradê baixo com contorno redondo.','low-fade-redondo.jpg'],
+  ['Low Fade','Low Fade em V','Degradê baixo com contorno em V.','low-fade-v.jpg'],
+  ['Low Fade','Low Fade com risquinhos','Degradê baixo com variações de risquinhos.','low-fade-risquinhos.jpg'],
+  ['Mid Fade','Mid Fade','Degradê a meia altura nas laterais.','mid-fade.jpg'],
+  ['Social','Corte social sem degradê','Corte clássico com acabamento uniforme.','social-sem-degrade.jpg'],
+  ['Social','Corte social com degradê curto','Corte clássico com degradê curto.','social-degrade-curto.jpg'],
+  ['Moicano','Moicano arredondado','Degradê cheio com contorno redondo.','moicano-cheio-redondo.jpg'],
+  ['Moicano','Moicano em V','Degradê cheio com contorno em V.','moicano-cheio-v.jpg'],
+  ['Moicano','Moicano limpo em V','Degradê limpo com contorno em V.','moicano-limpo-v.jpg'],
+  ['Moicano','Moicano com risquinhos','Moicano com variações de risquinhos.','moicano-risquinhos.jpg'],
+  ['High Fade','High Fade com volume','Degradê alto com volume no topo.','high-fade-com-volume.jpg'],
+  ['High Fade','High Fade sem volume','Degradê alto com topo mais curto.','high-fade-sem-volume.jpg'],
+  ['Outros fades','Taper Fade','Degradê concentrado nas costeletas e na nuca.','taper-fade.jpg'],
+  ['Outros fades','Jingle Fade','','jingle-fade.jpg']
+].map(([grupo,nome,descricao,arquivo]) => ({grupo,nome,descricao,arquivo}));
+
+const byId = id => document.getElementById(id);
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const categorias = ['Todos','Low Fade','Mid Fade','High Fade','Moicano','Social','Outros fades'];
+const previewOnly = Boolean(byId('download'));
+let categoria = 'Todos';
+
+function criarCard({nome,descricao,arquivo}) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const espaco = document.createElement('div');
+  espaco.className = 'photo';
+  if (!previewOnly) {
+    const foto = document.createElement('img');
+    foto.alt = `Referência do corte ${nome}`;
+    foto.hidden = true;
+    foto.addEventListener('load', () => { foto.hidden = false; }, {once:true});
+    foto.addEventListener('error', () => foto.remove(), {once:true});
+    foto.src = `imagens/${arquivo}`;
+    espaco.append(foto);
+  }
+  const texto = document.createElement('div');
+  texto.className = 'copy';
+  const titulo = document.createElement('h3');
+  titulo.textContent = nome;
+  texto.append(titulo);
+  if (descricao) {
+    const detalhe = document.createElement('p');
+    detalhe.textContent = descricao;
+    texto.append(detalhe);
+  }
+  card.append(espaco,texto);
+  return card;
+}
+
+function atualizar() {
+  const termos = normalize(byId('search').value).split(/\s+/);
+  const visiveis = cortes.filter(corte => {
+    const texto = normalize(`${corte.grupo} ${corte.nome} ${corte.descricao}`);
+    return (categoria === 'Todos' || categoria === corte.grupo) && termos.every(termo => texto.includes(termo));
+  });
+  byId('grid').replaceChildren(...visiveis.map(criarCard));
+  byId('result').textContent = visiveis.length === 1 ? '1 corte' : `${visiveis.length} cortes`;
+  byId('empty').hidden = visiveis.length > 0;
+}
+
+for (const grupo of categorias) {
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.textContent = grupo;
+  botao.setAttribute('aria-pressed', String(grupo === categoria));
+  botao.addEventListener('click', () => {
+    categoria = grupo;
+    for (const item of byId('filters').children) {
+      item.setAttribute('aria-pressed', String(item === botao));
+    }
+    atualizar();
+  });
+  byId('filters').append(botao);
+}
+byId('search').addEventListener('input', atualizar);
+atualizar();
+</script>
+
+
+</body></html>
